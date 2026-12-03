@@ -1,6 +1,28 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Added
+- Support for PHP 8.6.
+
+## [1.8.0] - 2026-04-10
+### Added
+- Support for PHP 8.5 and PIE.
+- `__serialize` and `__unserialize` support for data structures.
+
+### Changed
+- Require PHP 8.2 or later.
+- Replace the legacy `Serializable` interface and its `C:` format with the `O:` serialization format.
+- Update CI for PHP 8.2–8.5 and PHPUnit 11.
+
+### Fixed
+- Accept null comparators in `sort`, `sorted`, `ksort`, and `ksorted`. #134
+- Support nested sort comparators. #48
+- Reject negative capacity in `allocate` methods. #33
+- Memory leaks in `Set` and `Map` when using `Hashable` keys. #216
+- Memory leaks when user functions return unexpected types.
+- Segfault when using `Set`. #224
+
 ## [1.6.0] - 2025-05-02
 ### Added
 - Support for PHP 8.4 @simPod
