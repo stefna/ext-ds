@@ -1,8 +1,14 @@
 # Native Data Structures for PHP
 
-[![Build Status](https://github.com/php-ds/ext-ds/workflows/CI/badge.svg)](https://github.com/php-ds/ext-ds/actions?query=workflow%3A%22CI%22+branch%3Amaster)
-[![Build status](https://ci.appveyor.com/api/projects/status/9w0xitp3q04hdu1d?svg=true)](https://ci.appveyor.com/project/rtheunissen/ext-ds)
-[![PECL](https://img.shields.io/badge/PECL-1.6.0-blue.svg)](https://pecl.php.net/package/ds)
+[![Build Status](https://github.com/stefna/ext-ds/workflows/CI/badge.svg)](https://github.com/stefna/ext-ds/actions?query=workflow%3A%22CI%22+branch%3Amaster)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/stefna/ext-ds.svg)](https://packagist.org/packages/stefna/ext-ds)
+[![Software License](https://img.shields.io/github/license/stefna/di.svg)](LICENSE)
+
+**This permanent fork maintains the extension's 1.x series**
+
+This is for users who need an alternative to the extensive breaking changes introduced in v2.
+
+---
 
 A PHP language extension that provides specialized data structures as efficient alternatives to the PHP array.
 You can read about it in more detail [in this blog post](https://medium.com/p/9dda7af674cd) which highlights the API, performance (relative to PHP 7) and other benefits of using the extension.
@@ -13,13 +19,11 @@ Documentation is available on [php.net](https://www.php.net/manual/en/book.ds.ph
 
 ## Installation
 
-The easiest way to install the extension is to use PECL:
+The easiest way to install the extension is to use PIE:
 
 ```
-pecl install ds
+pie install stefna/ext-ds
 ```
-
-If you're on Windows, you can download a compiled `.dll` on [PECL](https://pecl.php.net/package/ds) or under [releases](https://github.com/php-ds/extension/releases).
 
 ## Enabling the extension
 
