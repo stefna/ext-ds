@@ -11,7 +11,7 @@ typedef struct _php_ds_priority_queue_t {
 } php_ds_priority_queue_t;
 
 static inline php_ds_priority_queue_t *php_ds_priority_queue_fetch_object(zend_object *obj) {
-	return (php_ds_priority_queue_t *)((char*)(obj) - XtOffsetOf(php_ds_priority_queue_t, std));
+	return (php_ds_priority_queue_t *)((char*)(obj) - offsetof(php_ds_priority_queue_t, std));
 }
 
 #define Z_DS_PRIORITY_QUEUE(z)   (php_ds_priority_queue_fetch_object(Z_OBJ(z))->queue)

@@ -9,7 +9,7 @@ typedef struct _php_ds_stack_t {
 } php_ds_stack_t;
 
 static inline php_ds_stack_t *php_ds_stack_fetch_object(zend_object *obj) {
-	return (php_ds_stack_t *)((char*)(obj) - XtOffsetOf(php_ds_stack_t, std));
+	return (php_ds_stack_t *)((char*)(obj) - offsetof(php_ds_stack_t, std));
 }
 
 #define Z_DS_STACK(z)   php_ds_stack_fetch_object(Z_OBJ(z))->stack

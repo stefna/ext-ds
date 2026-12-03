@@ -9,7 +9,7 @@ typedef struct php_ds_deque {
 } php_ds_deque_t;
 
 static inline php_ds_deque_t *php_ds_deque_fetch_object(zend_object *obj) {
-	return (php_ds_deque_t *)((char*)(obj) - XtOffsetOf(php_ds_deque_t, std));
+	return (php_ds_deque_t *)((char*)(obj) - offsetof(php_ds_deque_t, std));
 }
 
 #define Z_DS_DEQUE(z)   (php_ds_deque_fetch_object(Z_OBJ(z))->deque)

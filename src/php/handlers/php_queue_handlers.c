@@ -60,7 +60,7 @@ void php_ds_register_queue_handlers()
 {
     memcpy(&php_queue_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
 
-    php_queue_handlers.offset = XtOffsetOf(php_ds_queue_t, std);
+    php_queue_handlers.offset = offsetof(php_ds_queue_t, std);
 
     php_queue_handlers.dtor_obj          = zend_objects_destroy_object;
     php_queue_handlers.get_gc            = php_ds_queue_get_gc;

@@ -74,14 +74,7 @@ static void php_ds_deque_unset_dimension
     zend_long index = 0;
     ZVAL_DEREF(offset);
 
-    if (Z_TYPE_P(offset) == IS_LONG) {
-        index = Z_LVAL_P(offset);
-
-    } else {
-        if (zend_parse_parameter(ZEND_PARSE_PARAMS_QUIET, 1, offset, "l", &index) == FAILURE) {
-            return;
-        }
-    }
+    index = zval_get_long_ex(offset, true);
 
     if (ds_deque_index_exists(deque, index)) {
         ds_deque_remove(deque, index, NULL);
@@ -128,7 +121,7 @@ void php_ds_register_deque_handlers()
 {
     memcpy(&php_deque_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
 
-    php_deque_handlers.offset = XtOffsetOf(php_ds_deque_t, std);
+    php_deque_handlers.offset = offsetof(php_ds_deque_t, std);
 
     php_deque_handlers.dtor_obj         = zend_objects_destroy_object;
     php_deque_handlers.free_obj         = php_ds_deque_free_object;

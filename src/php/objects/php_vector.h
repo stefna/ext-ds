@@ -9,7 +9,7 @@ typedef struct php_ds_vector {
 } php_ds_vector_t;
 
 static inline php_ds_vector_t *php_ds_vector_fetch_object(zend_object *obj) {
-	return (php_ds_vector_t *)((char*)(obj) - XtOffsetOf(php_ds_vector_t, std));
+	return (php_ds_vector_t *)((char*)(obj) - offsetof(php_ds_vector_t, std));
 }
 
 #define Z_DS_VECTOR(z)   (php_ds_vector_fetch_object(Z_OBJ(z))->vector)

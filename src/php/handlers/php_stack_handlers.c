@@ -60,7 +60,7 @@ void php_register_ds_stack_handlers()
 {
     memcpy(&php_ds_stack_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
 
-    php_ds_stack_handlers.offset = XtOffsetOf(php_ds_stack_t, std);
+    php_ds_stack_handlers.offset = offsetof(php_ds_stack_t, std);
 
     php_ds_stack_handlers.dtor_obj          = zend_objects_destroy_object;
     php_ds_stack_handlers.get_gc            = php_ds_stack_get_gc;

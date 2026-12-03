@@ -56,7 +56,7 @@ void php_ds_register_priority_queue_handlers()
 {
     memcpy(&php_priority_queue_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
 
-    php_priority_queue_handlers.offset = XtOffsetOf(php_ds_priority_queue_t, std);
+    php_priority_queue_handlers.offset = offsetof(php_ds_priority_queue_t, std);
 
     php_priority_queue_handlers.get_gc            = php_ds_priority_queue_get_gc;
     php_priority_queue_handlers.free_obj          = php_ds_priority_queue_free_object;
